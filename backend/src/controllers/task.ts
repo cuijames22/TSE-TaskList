@@ -112,12 +112,17 @@ export const updateTask: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    const task = await TaskModel.findByIdAndUpdate(id, {
-      title,
-      description,
-      isChecked,
-      dateCreated,
-    });
+    // findByIdAndUpdate returns the old document by default; { new: true } returns the updated one
+    const task = await TaskModel.findByIdAndUpdate(
+      id,
+      {
+        title,
+        description,
+        isChecked,
+        dateCreated,
+      },
+      { new: true },
+    );
 
     if (task === null) {
       throw createHttpError(404, "Task not found.");
