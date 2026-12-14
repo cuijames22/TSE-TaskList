@@ -1,0 +1,53 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.homeLink {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.title {
+  font: var(--font-title);
+  margin: 0;
+  word-break: break-word;
+}
+
+.description {
+  font: var(--font-body);
+  line-height: 1;
+  margin: 0;
+  word-break: break-word;
+}
+
+.metaRow {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.metaLabel {
+  font: var(--font-label);
+  line-height: 1;
+}
+
+.metaValue {
+  font: var(--font-body);
+  line-height: 1;
+  word-break: break-word;
+}
+
+.notFound {
+  margin: 0;
+  font: var(--font-heading);
+}
