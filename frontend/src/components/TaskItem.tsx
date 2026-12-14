@@ -17,7 +17,15 @@ export function TaskItem({ task: initialTask }: TaskItemProps) {
 
   const handleToggleCheck = () => {
     setLoading(true);
-    updateTask({ ...task, isChecked: !task.isChecked })
+    updateTask({
+      _id: task._id,
+      title: task.title,
+      description: task.description,
+      isChecked: !task.isChecked,
+      dateCreated: task.dateCreated,
+      // send the user ID only, not a populated User object
+      assignee: task.assignee?._id,
+    })
       .then((result) => {
         if (result.success) {
           setTask(result.data);
