@@ -16,14 +16,24 @@
   border-bottom: 1px solid var(--color-text-secondary);
   flex-grow: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  column-gap: 0.5rem;
   overflow: hidden;
 }
 
-.textContainer .title,
-.textContainer .description {
+.text {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.text .title,
+.text .description {
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -43,6 +53,11 @@
 
 .description {
   font: var(--font-body);
+}
+
+.userTag {
+  width: 12rem;
+  flex-shrink: 0;
 }
 
 .checked {

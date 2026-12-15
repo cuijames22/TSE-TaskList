@@ -83,7 +83,12 @@ export type UpdateTaskRequest = {
  */
 export async function createTask(task: CreateTaskRequest): Promise<APIResult<Task>> {
   try {
-    const response = await post("/api/task", task);
+    const response = await post("/api/task", {
+      title: task.title,
+      description: task.description,
+      // omit empty assignee so the backend treats it as optional
+      ...(task.assignee ? { assignee: task.assignee } : {}),
+    });
     const json = (await response.json()) as TaskJSON;
     return { success: true, data: parseTask(json) };
   } catch (error) {
@@ -120,7 +125,8 @@ export async function updateTask(task: UpdateTaskRequest): Promise<APIResult<Tas
       isChecked: task.isChecked,
       // JSON can't send Date objects; send an ISO string for the validator
       dateCreated: task.dateCreated.toISOString(),
-      assignee: task.assignee,
+      // empty string clears assignee; omit isMongoId check via falsy optional on backend
+      assignee: task.assignee || null,
     });
     const json = (await response.json()) as TaskJSON;
     return { success: true, data: parseTask(json) };

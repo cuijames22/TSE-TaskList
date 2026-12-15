@@ -70,7 +70,8 @@ export const createTask: RequestHandler = async (req, res, next) => {
       description,
       isChecked,
       dateCreated: Date.now(),
-      assignee,
+      // empty string is not a valid ObjectId; treat as unassigned
+      assignee: assignee || undefined,
     });
 
     // re-query so we can populate assignee on the response
@@ -119,6 +120,7 @@ export const updateTask: RequestHandler = async (req, res, next) => {
     }
 
     // findByIdAndUpdate returns the old document by default; { new: true } returns the updated one
+    // empty string is not a valid ObjectId; null clears an existing assignee
     const task = await TaskModel.findByIdAndUpdate(
       id,
       {
@@ -126,7 +128,7 @@ export const updateTask: RequestHandler = async (req, res, next) => {
         description,
         isChecked,
         dateCreated,
-        assignee,
+        assignee: assignee || null,
       },
       { new: true },
     ).populate("assignee");
