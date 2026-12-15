@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getTask } from "src/api/tasks";
-import { Button, Page } from "src/components";
+import { Button, Page, TaskForm, UserTag } from "src/components";
 import styles from "src/pages/TaskDetail.module.css";
 
 import type { Task } from "src/api/tasks";
@@ -16,6 +16,7 @@ export function TaskDetail() {
   const { id } = useParams<{ id: string }>();
   // undefined = still loading; null = not found / error; Task = success
   const [task, setTask] = useState<Task | null | undefined>(undefined);
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     if (!id) {
@@ -24,6 +25,7 @@ export function TaskDetail() {
     }
 
     setTask(undefined);
+    setIsEditing(false);
     getTask(id)
       .then((result) => {
         if (result.success) {
@@ -48,12 +50,20 @@ export function TaskDetail() {
 
         {task === undefined ? null : task === null ? (
           <p className={styles.notFound}>This task doesn&apos;t exist.</p>
+        ) : isEditing ? (
+          <TaskForm
+            mode="edit"
+            task={task}
+            onSubmit={(updatedTask) => {
+              setTask(updatedTask);
+              setIsEditing(false);
+            }}
+          />
         ) : (
           <>
             <div className={styles.header}>
               <h1 className={styles.title}>{task.title}</h1>
-              {/* Edit does nothing until Part 2.3 */}
-              <Button kind="primary" label="Edit task" />
+              <Button kind="primary" label="Edit task" onClick={() => setIsEditing(true)} />
             </div>
 
             <p className={styles.description}>
@@ -62,10 +72,7 @@ export function TaskDetail() {
 
             <div className={styles.metaRow}>
               <span className={styles.metaLabel}>Assignee</span>
-              <span className={styles.metaValue}>
-                {/* User profile UI comes in 2.3; show ID for now */}
-                {task.assignee ? task.assignee._id : "Not assigned"}
-              </span>
+              <UserTag user={task.assignee} />
             </div>
 
             <div className={styles.metaRow}>
